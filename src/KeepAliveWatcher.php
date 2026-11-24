@@ -63,7 +63,7 @@ class KeepAliveWatcher implements LoggerAwareInterface {
 		$db->newDeleteQueryBuilder()
 			->deleteFrom( 'bs_saferedit' )
 			->where( [
-				'se_timestamp < ' . $db->addQuotes( $time ),
+				'se_timestamp < ' . $db->addQuotes( $db->timestamp( $time ) ),
 			] )
 			->caller( __METHOD__ )
 			->execute();
