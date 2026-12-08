@@ -3,27 +3,18 @@
 namespace BlueSpice\SaferEdit\HookHandler;
 
 use BlueSpice\Discovery\ITemplateDataProvider;
-use MediaWiki\Config\Config;
-use MediaWiki\Config\ConfigFactory;
 use MediaWiki\Extension\CollabPads\Hook\CollabPadsAfterAddContentActionHook;
 use MediaWiki\Title\Title;
 use Wikimedia\Rdbms\LoadBalancer;
 
 class DisableCollabPadsContentAction implements CollabPadsAfterAddContentActionHook {
 
-	/** @var LoadBalancer */
-	private $loadBalancer;
-
-	/** @var Config */
-	private $bsgConfig;
-
 	/**
 	 * @param LoadBalancer $loadBalancer
-	 * @param ConfigFactory $configFactory
 	 */
-	public function __construct( LoadBalancer $loadBalancer, ConfigFactory $configFactory ) {
-		$this->loadBalancer = $loadBalancer;
-		$this->bsgConfig = $configFactory->makeConfig( 'bsg' );
+	public function __construct(
+		private readonly LoadBalancer $loadBalancer
+	) {
 	}
 
 	/**
@@ -31,20 +22,19 @@ class DisableCollabPadsContentAction implements CollabPadsAfterAddContentActionH
 	 * @param ITemplateDataProvider $registry
 	 */
 	public function onCollabPadsAfterAddContentAction( Title $title, ITemplateDataProvider $registry ): void {
-		if ( $this->hasRecentSaferEditSession( $title ) ) {
+		if ( $this->hasSaferEditSession( $title ) ) {
 			// Disable collabpad action during VE
 			$registry->unregister( 'panel/edit', 'ca-collabpad' );
 		}
 	}
 
 	/**
+	 * Stale sessions are removed by KeepAliveWatcher, so any existing entry means an active edit
+	 *
 	 * @param Title $title
 	 * @return bool
 	 */
-	protected function hasRecentSaferEditSession( $title ): bool {
-		$interval = $this->bsgConfig->get( 'SaferEditInterval' );
-		$thresholdTS = wfTimestamp( TS_MW, time() - $interval );
-
+	protected function hasSaferEditSession( $title ): bool {
 		$dbr = $this->loadBalancer->getConnection( DB_REPLICA );
 		$res = $dbr->newSelectQueryBuilder()
 			->table( 'bs_saferedit' )
@@ -52,7 +42,6 @@ class DisableCollabPadsContentAction implements CollabPadsAfterAddContentActionH
 			->where( [
 				'se_page_title' => $title->getDBkey(),
 				'se_page_namespace' => $title->getNamespace(),
-				'se_timestamp > ' . $dbr->addQuotes( $dbr->timestamp( $thresholdTS ) )
 			] )
 			->caller( __METHOD__ )
 			->fetchRowCount();

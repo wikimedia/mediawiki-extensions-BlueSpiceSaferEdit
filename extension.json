@@ -21,7 +21,6 @@
 				}
 			},
 			"ConfigDefinitionRegistry": {
-				"SaferEditInterval": "\\BlueSpice\\SaferEdit\\ConfigDefinition\\Interval::getInstance",
 				"SaferEditShowNameOfEditingUser": "\\BlueSpice\\SaferEdit\\ConfigDefinition\\ShowNameOfEditingUser::getInstance"
 			},
 			"AlertProviderRegistry": {
@@ -78,10 +77,6 @@
 	},
 	"config_prefix": "bsg",
 	"config": {
-		"SaferEditInterval": {
-			"value": 10,
-			"descriptionmsg": "bs-saferedit-pref-interval"
-		},
 		"SaferEditShowNameOfEditingUser": {
 			"value": true,
 			"descriptionmsg": "bs-saferedit-pref-shownameofeditinguser"
@@ -99,7 +94,7 @@
 	"HookHandlers": {
 		"disableCollabPadsContentAction": {
 			"class": "\\BlueSpice\\SaferEdit\\HookHandler\\DisableCollabPadsContentAction",
-			"services": [ "DBLoadBalancer", "ConfigFactory" ]
+			"services": [ "DBLoadBalancer" ]
 		},
 		"addEditRecoveryIsActive": {
 			"class": "\\BlueSpice\\SaferEdit\\HookHandler\\AddEditRecoveryIsActive",
