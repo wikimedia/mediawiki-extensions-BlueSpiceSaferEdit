@@ -1,0 +1,13 @@
+{
+	"@metadata": {
+		"authors": [
+			"Tauqeerkhansurani"
+		]
+	},
+	"bs-saferedit-desc": "خبرداری ݙیندی ہے جے ٻئے ورتن آلا صفحہ سودھیندے پئے ہِن",
+	"bs-saferedit-user-editing": "$1 {{PLURAL:$2|ہے|ہِن}} صفحہ {{GENDER:$1|سودھیندا پئے}}",
+	"bs-saferedit-someone-editing": "صفحہ سودھیا ویندا پئے",
+	"bs-saferedit-pref-show-editinguser": "موجودہ سودھݨ آلا ݙیکھو",
+	"bs-saferedit-pref-show-editinguser-help": "صفحے دے اُتے اوں ورتن آلے دا ناں رلیندی ہے جیڑھا ہݨ صفحہ سودھیندا پئے",
+	"bs-saferedit-anonymous-editor": "گمنام ورتن آلا"
+}
